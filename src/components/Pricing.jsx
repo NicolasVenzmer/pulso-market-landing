@@ -56,7 +56,7 @@ export default function Pricing() {
     <section id="pricing" style={{ maxWidth: 1080, margin: "0 auto", padding: "80px 24px" }}>
       <div style={{ textAlign: "center", marginBottom: 48 }}>
         <div style={{ fontSize: 13, fontWeight: 600, color: "var(--accent)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 8 }}>Precios</div>
-        <h2 style={{ fontSize: 36, fontWeight: 800, letterSpacing: -1 }}>Simples, sin sorpresas</h2>
+        <h2 className="section-title" style={{ fontSize: 36, fontWeight: 800, letterSpacing: -1 }}>Simples, sin sorpresas</h2>
         <p style={{ fontSize: 16, color: "var(--text2)", marginTop: 10 }}>Elegí el plan que se adapte a tu negocio</p>
         {/* Toggle */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 12, marginTop: 24 }}>
@@ -76,7 +76,7 @@ export default function Pricing() {
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
+      <div className="pricing-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 20 }}>
         <Plan name="Starter" price="Gratis" accent="var(--teal)" annual={annual} features={[
           "3 categorías a elección",
           "Top 10 productos por categoría",

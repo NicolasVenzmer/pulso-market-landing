@@ -32,7 +32,7 @@ export default function FAQ() {
       <div style={{ maxWidth: 680, margin: "0 auto", padding: "80px 24px" }}>
         <div style={{ textAlign: "center", marginBottom: 48 }}>
           <div style={{ fontSize: 13, fontWeight: 600, color: "var(--accent)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 8 }}>FAQ</div>
-          <h2 style={{ fontSize: 36, fontWeight: 800, letterSpacing: -1 }}>Preguntas frecuentes</h2>
+          <h2 className="section-title" style={{ fontSize: 36, fontWeight: 800, letterSpacing: -1 }}>Preguntas frecuentes</h2>
         </div>
         {FAQS.map((f) => <Item key={f.q} q={f.q} a={f.a} />)}
       </div>

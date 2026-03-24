@@ -21,7 +21,7 @@ export default function Hero() {
         </div>
 
         {/* Heading */}
-        <h1 className="animate-in delay-1" style={{
+        <h1 className="animate-in delay-1 hero-heading" style={{
           fontSize: 56, fontWeight: 800, lineHeight: 1.08, letterSpacing: -2,
           marginBottom: 20,
         }}>
@@ -32,7 +32,7 @@ export default function Hero() {
         </h1>
 
         {/* Subtitle */}
-        <p className="animate-in delay-2" style={{
+        <p className="animate-in delay-2 hero-subtitle" style={{
           fontSize: 19, color: "var(--text2)", maxWidth: 540, margin: "0 auto 36px", lineHeight: 1.7,
         }}>
           Inteligencia de mercado para sellers de MercadoLibre.
@@ -40,7 +40,7 @@ export default function Hero() {
         </p>
 
         {/* CTA */}
-        <div className="animate-in delay-3" style={{ display: "flex", gap: 10, justifyContent: "center", maxWidth: 440, margin: "0 auto" }}>
+        <div className="animate-in delay-3 hero-cta" style={{ display: "flex", gap: 10, justifyContent: "center", maxWidth: 440, margin: "0 auto" }}>
           <input
             type="email" placeholder="tu@email.com" value={email}
             onChange={(e) => setEmail(e.target.value)}
@@ -91,7 +91,7 @@ export default function Hero() {
           {/* Content */}
           <div style={{ padding: 20 }}>
             {/* Stats row */}
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12, marginBottom: 16 }}>
+            <div className="hero-dashboard-stats" style={{ display: "grid", gridTemplateColumns: "repeat(4,1fr)", gap: 12, marginBottom: 16 }}>
               {[["15","Categorías","#6C3AED"],["487","Productos","#0D9488"],["23","Oportunidades","#16A34A"],["8","Alertas","#EA580C"]].map(([v,l,c]) => (
                 <div key={l} style={{ background: "var(--bg3)", borderRadius: 10, padding: "14px 16px" }}>
                   <div style={{ fontSize: 22, fontWeight: 800, color: c }}>{v}</div>
@@ -100,7 +100,7 @@ export default function Hero() {
               ))}
             </div>
             {/* Chart mock */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+            <div className="hero-dashboard-charts" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
               <div style={{ background: "var(--bg3)", borderRadius: 10, padding: 16, height: 140 }}>
                 <div style={{ fontSize: 12, fontWeight: 600, marginBottom: 12 }}>Score por categoría</div>
                 <div style={{ display: "flex", alignItems: "flex-end", gap: 8, height: 80 }}>

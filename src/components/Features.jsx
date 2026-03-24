@@ -24,12 +24,12 @@ export default function Features() {
     <section id="features" style={{ maxWidth: 1080, margin: "0 auto", padding: "80px 24px" }}>
       <div style={{ textAlign: "center", marginBottom: 52 }}>
         <div style={{ fontSize: 13, fontWeight: 600, color: "var(--accent)", textTransform: "uppercase", letterSpacing: 1.5, marginBottom: 8 }}>Funciones</div>
-        <h2 style={{ fontSize: 36, fontWeight: 800, letterSpacing: -1 }}>Todo para vender mejor</h2>
+        <h2 className="section-title" style={{ fontSize: 36, fontWeight: 800, letterSpacing: -1 }}>Todo para vender mejor</h2>
         <p style={{ fontSize: 16, color: "var(--text2)", marginTop: 10, maxWidth: 480, margin: "10px auto 0" }}>
           Datos reales de MercadoLibre procesados con algoritmos propios
         </p>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
+      <div className="features-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 16 }}>
         <Card icon="📊" title="Score de oportunidad" desc="Algoritmo que cruza ventas, rating, competencia y fulfillment. Un número claro: ¿vale la pena vender esto?" color="var(--accent-bg)" />
         <Card icon="⚡" title="Alertas de velocidad" desc="Detectamos cuándo un producto explota en ventas. Enteráte antes que tu competencia." color="var(--coral-bg)" />
         <Card icon="💬" title="Análisis de reviews" desc="Sabé de qué se quejan los compradores. Si el líder tiene quejas, vos podés vender algo mejor." color="var(--teal-bg)" />

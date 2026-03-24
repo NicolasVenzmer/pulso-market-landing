@@ -132,10 +132,11 @@ function FaqItem({ q, a }) {
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => {
     const el = document.querySelector('[data-scroll-container]');
     if (!el) return;
-    const h = () => setScrolled(el.scrollTop > 40);
+    const h = () => { setScrolled(el.scrollTop > 40); setMenuOpen(false); };
     el.addEventListener("scroll", h);
     return () => el.removeEventListener("scroll", h);
   }, []);
@@ -150,9 +151,9 @@ export default function App() {
       {/* ── NAV ── */}
       <nav style={{
         position: "sticky", top: 0, zIndex: 100, padding: "14px 24px",
-        background: scrolled ? "rgba(15,14,23,0.92)" : "transparent",
-        backdropFilter: scrolled ? "blur(16px)" : "none",
-        borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "none",
+        background: (scrolled || menuOpen) ? "rgba(15,14,23,0.95)" : "transparent",
+        backdropFilter: (scrolled || menuOpen) ? "blur(16px)" : "none",
+        borderBottom: (scrolled || menuOpen) ? "1px solid rgba(255,255,255,0.06)" : "none",
         transition: "all .3s",
       }}>
         <div style={{ maxWidth: 1060, margin: "0 auto", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
@@ -160,13 +161,32 @@ export default function App() {
             <div style={{ width: 32, height: 32, borderRadius: 8, background: `linear-gradient(135deg, ${G.purple}, ${G.teal})`, display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, fontSize: 15, color: "#fff" }}>P</div>
             <span style={{ fontSize: 17, fontWeight: 700, letterSpacing: -0.3 }}>Pulso Market</span>
           </div>
-          <div style={{ display: "flex", gap: 28, alignItems: "center" }}>
+          {/* Desktop links */}
+          <div className="app-nav-links" style={{ display: "flex", gap: 28, alignItems: "center" }}>
             <a href="#features" style={{ color: G.gray, textDecoration: "none", fontSize: 13, fontWeight: 500 }}>Funciones</a>
             <a href="#pricing" style={{ color: G.gray, textDecoration: "none", fontSize: 13, fontWeight: 500 }}>Precios</a>
             <a href="#faq" style={{ color: G.gray, textDecoration: "none", fontSize: 13, fontWeight: 500 }}>FAQ</a>
             <button style={{ padding: "8px 20px", borderRadius: 8, border: "none", background: G.purple, color: "#fff", fontSize: 13, fontWeight: 600, cursor: "pointer" }}>Empezar gratis</button>
           </div>
+          {/* Mobile hamburger */}
+          <button className="app-nav-hamburger" onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu" style={{ display: "none", background: "none", border: "none", cursor: "pointer", padding: 4, color: G.white }}>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              {menuOpen
+                ? <><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></>
+                : <><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></>
+              }
+            </svg>
+          </button>
         </div>
+        {/* Mobile menu */}
+        {menuOpen && (
+          <div className="app-mobile-menu" style={{ display: "flex", flexDirection: "column", padding: "8px 0", marginTop: 8, borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+            {[["#features","Funciones"],["#pricing","Precios"],["#faq","FAQ"]].map(([h,l]) => (
+              <a key={h} href={h} onClick={() => setMenuOpen(false)} style={{ padding: "14px 8px", fontSize: 15, color: G.gray, textDecoration: "none", fontWeight: 500 }}>{l}</a>
+            ))}
+            <button onClick={() => setMenuOpen(false)} style={{ margin: "8px 8px 4px", padding: "12px 0", borderRadius: 8, border: "none", background: G.purple, color: "#fff", fontSize: 14, fontWeight: 600, cursor: "pointer" }}>Empezar gratis</button>
+          </div>
+        )}
       </nav>
 
       {/* ── HERO ── */}
@@ -297,7 +317,7 @@ export default function App() {
 
       {/* ── HOW IT WORKS ── */}
       <Section style={{ paddingBottom: 80 }}>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 60, alignItems: "center" }}>
+        <div className="how-section-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 60, alignItems: "center" }}>
           <div>
             <h2 style={{ fontSize: 28, fontWeight: 700, margin: "0 0 12px", letterSpacing: -0.5 }}>Cómo funciona</h2>
             <p style={{ fontSize: 14, color: G.gray, margin: "0 0 32px", lineHeight: 1.6 }}>En 3 pasos pasás de "¿qué vendo?" a "esto es lo que tengo que vender".</p>
@@ -319,7 +339,7 @@ export default function App() {
               { t: "Atma CE3320", p: "$67.999", v: "→ 60/día", s: 38.7, sc: G.amber },
               { t: "Midea 3.8L", p: "$42.999", v: "↓ 25/día", s: 22.1, sc: G.gray },
             ].map((p, i) => (
-              <div key={i} style={{
+              <div key={i} className="report-row" style={{
                 display: "grid", gridTemplateColumns: "1fr auto auto auto", gap: 12, alignItems: "center",
                 padding: "10px 0", borderBottom: "1px solid rgba(255,255,255,0.04)",
               }}>
